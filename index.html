@@ -33,6 +33,52 @@
             .content-card { @apply bg-white rounded-3xl p-5 shadow-sm mb-4 border border-gray-50; }
         }
     </style>
+    <style>
+    /* พื้นหลังโทนคริสต์มาส-ฤดูหนาวแบบนุ่มนวล */
+    .christmas-bg {
+        background: linear-gradient(180deg, #dceeff 0%, #f0f6ff 45%, #fff5f5 100%);
+    }
+
+    /* เลเยอร์หิมะตก (Pure CSS) */
+    .snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none; /* สำคัญ: เพื่อให้ลูกค้ากดปุ่มทะลุหิมะได้ปกติ */
+        z-index: 1;
+        background-image: 
+            radial-gradient(3px 3px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+            radial-gradient(4px 4px at 80px 120px, #ffffff, rgba(0,0,0,0)),
+            radial-gradient(2px 2px at 150px 50px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+            radial-gradient(4px 4px at 220px 180px, #ffffff, rgba(0,0,0,0)),
+            radial-gradient(3px 3px at 310px 90px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
+            radial-gradient(2px 2px at 360px 240px, #ffffff, rgba(0,0,0,0));
+        background-size: 400px 300px;
+        animation: snowfall 8s linear infinite;
+    }
+
+    /* หิมะเลเยอร์ที่ 2 ตกช้ากว่าเพื่อให้ดูมีมิติ */
+    .snow-layer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: 
+            radial-gradient(2px 2px at 50px 80px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+            radial-gradient(3px 3px at 180px 200px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+            radial-gradient(2px 2px at 280px 40px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+            radial-gradient(3px 3px at 340px 160px, rgba(255,255,255,0.7), rgba(0,0,0,0));
+        background-size: 350px 280px;
+        animation: snowfall 13s linear infinite;
+    }
+
+    @keyframes snowfall {
+        0% {
+            background-position: 0px 0px;
+        }
+        100% {
+            background-position: 40px 300px; /* ตกเฉียงลงด้านล่างเล็กน้อย */
+        }
+    }
+</style>
 </head>
 <body class="bg-gray-100 flex justify-center m-0 p-0 font-sans">
 
@@ -41,8 +87,13 @@
     <p class="text-gray-500 text-sm">กำลังโหลดข้อมูลร้าน...</p>
 </div>
 
-<div class="w-full max-w-[400px] h-screen bg-bgLight relative flex flex-col overflow-x-hidden border-x border-gray-100">
-    <!-- ซ่อน Stepper ไว้เพื่อไม่ให้โชว์ใน UI แต่ยังให้โค้ด JS ทำงานได้ปกติ -->
+<!-- เปลี่ยน bg-bgLight เป็น christmas-bg -->
+<div class="w-full max-w-[400px] h-screen christmas-bg relative flex flex-col overflow-x-hidden border-x border-gray-100">
+    
+    <!-- ❄️ เพิ่มบรรทัดนี้: เลเยอร์หิมะตก -->
+    <div class="snow-layer"></div>
+
+    <!-- ซ่อน Stepper ... (โค้ดเดิมคงไว้ทั้งหมด) -->
     <div id="stepper-container" class="hidden"></div>
 
     <!-- Screen 1: เลือกวัน เวลา และบริการ -->
@@ -107,7 +158,7 @@
     </div>
 
     <!-- Bottom Actions -->
-    <div id="bottom-actions" class="absolute bottom-0 left-0 w-full p-5 bg-bgLight box-border flex flex-col gap-3">
+   <div id="bottom-actions" class="absolute bottom-0 left-0 w-full p-5 bg-white/70 backdrop-blur-md box-border flex flex-col gap-3 z-20">
         <button class="w-full py-3.5 px-4 bg-primary text-white rounded-full text-[17px] font-medium shadow-md hover:bg-blue-600 transition-colors" onclick="validateStep1()">Next</button>
         <div class="flex gap-3 w-full">
             <a href="tel:0957356302" class="flex-[1.5] py-3.5 px-4 bg-transparent border border-primary text-primary rounded-full text-[16px] font-medium flex justify-center items-center gap-2 hover:bg-blue-50 transition-colors">

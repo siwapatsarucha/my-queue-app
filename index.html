@@ -490,54 +490,7 @@
         }
     }
 
-    // --- ระบบ Carousel (เลื่อนอัตโนมัติ + ปัดนิ้วได้) ---
-    function initCarousel() {
-        const track = document.getElementById('carousel-track');
-        const dotsContainer = document.getElementById('carousel-dots');
-        if (!track || !dotsContainer) return;
-
-        const slides = track.children;
-        const totalSlides = slides.length;
-        let currentIndex = 0;
-        let startX = 0;
-
-        // สร้างจุด Indicator ตามจำนวนรูปภาพอัตโนมัติ
-        dotsContainer.innerHTML = '';
-        for (let i = 0; i < totalSlides; i++) {
-            const dot = document.createElement('button');
-            dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
-            dot.onclick = () => goToSlide(i);
-            dotsContainer.appendChild(dot);
-        }
-
-        function goToSlide(index) {
-            currentIndex = (index + totalSlides) % totalSlides;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            
-            Array.from(dotsContainer.children).forEach((dot, i) => {
-                dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
-            });
-        }
-
-        // เลื่อนอัตโนมัติทุก 3.5 วินาที
-        let autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3500);
-
-        // รองรับการปัดนิ้วซ้าย-ขวาบนมือถือ
-        track.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            clearInterval(autoSlide);
-        }, { passive: true });
-
-        track.addEventListener('touchend', (e) => {
-            const diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 40) {
-                goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
-            }
-            autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3500);
-        });
-    }
-
-    initCarousel();
+    
 </script>
 
 </body>

@@ -12,8 +12,10 @@
                 extend: {
                     fontFamily: { sans: ['Kanit', 'sans-serif'] },
                     colors: {
-                        primary: '#4a88f7', primaryHover: '#3b76d9',
-                        grayLight: '#f3f4f6', bgLight: '#f4f5f7'
+                        primary: '#007AFF', // iOS System Blue
+                        primaryHover: '#0062CC',
+                        grayLight: '#f3f4f6',
+                        bgLight: '#f4f5f7'
                     }
                 }
             }
@@ -22,96 +24,170 @@
     <style type="text/tailwindcss">
         @layer components {
             .chip {
-                @apply px-5 py-2.5 rounded-full text-[13px] text-slate-700 cursor-pointer transition-all duration-200 border border-white/60 bg-white/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_12px_rgba(74,136,247,0.08)];
+                @apply px-5 py-2.5 rounded-full text-[13px] font-medium text-slate-800 cursor-pointer transition-all duration-300 active:scale-95;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%);
+                backdrop-filter: blur(18px) saturate(180%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
+                border: 1px solid rgba(255, 255, 255, 0.75);
+                box-shadow:
+                    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+                    inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+                    0 4px 12px rgba(15, 23, 42, 0.05);
             }
             .chip.active {
-                @apply bg-primary/85 text-white border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_8px_20px_rgba(74,136,247,0.35)];
+                @apply text-white;
+                background: linear-gradient(160deg, rgba(56, 152, 255, 0.88) 0%, rgba(0, 122, 255, 0.95) 100%);
+                backdrop-filter: blur(20px) saturate(200%);
+                -webkit-backdrop-filter: blur(20px) saturate(200%);
+                border: 1px solid rgba(255, 255, 255, 0.85);
+                box-shadow:
+                    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+                    inset 0 -2px 4px rgba(0, 64, 150, 0.35),
+                    0 8px 20px rgba(0, 122, 255, 0.35);
             }
             .time-slot {
-                @apply px-4 py-2 rounded-2xl text-[13px] text-slate-700 cursor-pointer transition-all border border-white/60 bg-white/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_12px_rgba(74,136,247,0.08)];
+                @apply px-4 py-2 rounded-2xl text-[13px] font-medium text-slate-800 cursor-pointer transition-all duration-300 active:scale-95;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%);
+                backdrop-filter: blur(18px) saturate(180%);
+                -webkit-backdrop-filter: blur(18px) saturate(180%);
+                border: 1px solid rgba(255, 255, 255, 0.75);
+                box-shadow:
+                    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+                    0 4px 12px rgba(15, 23, 42, 0.05);
             }
             .time-slot.active {
-                @apply bg-primary/85 text-white border-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_8px_20px_rgba(74,136,247,0.35)];
+                @apply text-white;
+                background: linear-gradient(160deg, rgba(56, 152, 255, 0.88) 0%, rgba(0, 122, 255, 0.95) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.85);
+                box-shadow:
+                    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+                    inset 0 -2px 4px rgba(0, 64, 150, 0.35),
+                    0 8px 20px rgba(0, 122, 255, 0.35);
             }
             .time-slot.disabled {
-                @apply line-through text-slate-400 bg-white/30 border-white/30 shadow-none cursor-not-allowed;
+                @apply line-through text-slate-400/80 cursor-not-allowed shadow-none;
+                background: rgba(255, 255, 255, 0.18);
+                border: 1px solid rgba(255, 255, 255, 0.35);
                 pointer-events: none;
             }
             .cal-date {
-                @apply w-11 h-11 rounded-full flex justify-center items-center text-sm text-slate-700 cursor-pointer transition-all border border-transparent hover:bg-white/50;
+                @apply w-11 h-11 rounded-full flex justify-center items-center text-sm font-medium text-slate-800 cursor-pointer transition-all duration-300 active:scale-90 hover:bg-white/40;
             }
             .cal-date.active {
-                @apply bg-primary/90 text-white border-white/70 font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_8px_18px_rgba(74,136,247,0.35)];
+                @apply text-white font-semibold;
+                background: linear-gradient(160deg, rgba(56, 152, 255, 0.9) 0%, rgba(0, 122, 255, 0.96) 100%);
+                border: 1px solid rgba(255, 255, 255, 0.85);
+                box-shadow:
+                    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.85),
+                    0 8px 18px rgba(0, 122, 255, 0.38);
             }
             .cal-date.disabled {
-                @apply bg-transparent text-red-400/80 cursor-not-allowed border-transparent hover:bg-transparent;
+                @apply bg-transparent text-rose-400/80 cursor-not-allowed border-transparent hover:bg-transparent;
                 pointer-events: none;
             }
             .cal-day-text {
                 @apply text-xs text-slate-600 font-medium mb-2;
             }
             .content-card {
-                @apply rounded-3xl p-5 mb-4 relative overflow-hidden bg-white/55 backdrop-blur-xl border border-white/70 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.9),0_12px_30px_rgba(30,64,175,0.08)];
+                @apply rounded-[30px] p-5 mb-4 relative overflow-hidden ios-liquid-glass;
             }
         }
     </style>
     <style>
-        /* พื้นหลังโทนคริสต์มาส-ฤดูหนาวแบบนุ่มนวล + แสง Liquid Glass */
+        /* พื้นหลังโทนคริสต์มาส-ฤดูหนาวแบบนุ่มนวล + แสงหักเห Liquid Glass */
         .christmas-bg {
             background:
-                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 45%),
-                radial-gradient(circle at 88% 24%, rgba(147, 197, 253, 0.55) 0%, rgba(147, 197, 253, 0) 50%),
-                radial-gradient(circle at 25% 82%, rgba(254, 202, 202, 0.5) 0%, rgba(254, 202, 202, 0) 48%),
-                linear-gradient(180deg, #dceeff 0%, #eef5ff 48%, #fff3f4 100%);
+                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 42%),
+                radial-gradient(circle at 85% 22%, rgba(96, 165, 250, 0.45) 0%, rgba(96, 165, 250, 0) 48%),
+                radial-gradient(circle at 20% 78%, rgba(251, 113, 133, 0.35) 0%, rgba(251, 113, 133, 0) 46%),
+                radial-gradient(circle at 82% 85%, rgba(167, 243, 208, 0.35) 0%, rgba(167, 243, 208, 0) 45%),
+                linear-gradient(180deg, #d6ecff 0%, #ebf4ff 48%, #ffeff1 100%);
         }
 
-        .liquid-glass {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
+        /* เอฟเฟกต์กระจกใสแบบ iOS 26 (Specular Highlight + Refraction Rim) */
+        .ios-liquid-glass {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.24) 55%, rgba(255, 255, 255, 0.42) 100%);
+            backdrop-filter: blur(26px) saturate(195%) brightness(1.04);
+            -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.04);
             border: 1px solid rgba(255, 255, 255, 0.78);
             box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+                inset 1.5px 0 1px rgba(255, 255, 255, 0.65),
+                inset 0 -1.5px 2px rgba(255, 255, 255, 0.45),
+                0 16px 36px rgba(15, 23, 42, 0.08);
+        }
+
+        /* แสงสะท้อนโค้งด้านบนของการ์ดแบบเลนส์แก้ว */
+        .ios-liquid-glass::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+            pointer-events: none;
+        }
+
+        /* การ์ดสีฟ้าโทน iOS Liquid Tint */
+        .ios-liquid-blue {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(150deg, rgba(208, 231, 255, 0.66) 0%, rgba(186, 218, 255, 0.34) 60%, rgba(219, 238, 255, 0.52) 100%);
+            backdrop-filter: blur(26px) saturate(200%) brightness(1.04);
+            -webkit-backdrop-filter: blur(26px) saturate(200%) brightness(1.04);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+                inset 0 -1.5px 2px rgba(0, 122, 255, 0.14),
+                0 16px 34px rgba(0, 122, 255, 0.12);
+        }
+
+        /* แถบ Dock ลอยตัวด้านล่างสไตล์ iOS */
+        .ios-floating-dock {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 100%);
+            backdrop-filter: blur(30px) saturate(210%) brightness(1.05);
+            -webkit-backdrop-filter: blur(30px) saturate(210%) brightness(1.05);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+                0 18px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        /* ปุ่มหลักแบบหยดน้ำสีฟ้า iOS */
+        .ios-btn-primary {
+            background: linear-gradient(175deg, rgba(64, 156, 255, 0.92) 0%, rgba(0, 122, 255, 0.98) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow:
+                inset 0 2px 1.5px rgba(255, 255, 255, 0.78),
+                inset 0 -2px 4px rgba(0, 60, 145, 0.35),
+                0 10px 24px rgba(0, 122, 255, 0.34);
+        }
+
+        /* ปุ่มรองแบบแก้วใส */
+        .ios-btn-glass {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.25) 100%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
                 inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-                inset 0 -1px 2px rgba(148, 163, 184, 0.16),
-                0 14px 32px rgba(30, 64, 175, 0.1);
-        }
-
-        .liquid-glass-blue {
-            background: linear-gradient(155deg, rgba(219, 234, 254, 0.82) 0%, rgba(191, 219, 254, 0.56) 100%);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.82);
-            box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-                0 14px 30px rgba(24, 119, 242, 0.12);
-        }
-
-        .liquid-btn-primary {
-            background: linear-gradient(180deg, rgba(106, 164, 255, 0.96) 0%, rgba(74, 136, 247, 0.98) 100%);
-            box-shadow:
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-                0 10px 24px rgba(74, 136, 247, 0.34);
-        }
-
-        .liquid-btn-outline {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.9),
-                0 6px 16px rgba(74, 136, 247, 0.08);
+                0 6px 16px rgba(15, 23, 42, 0.06);
         }
 
         /* เลเยอร์หิมะตก (Pure CSS) */
         .snow-layer {
             position: absolute;
             inset: 0;
-            pointer-events: none; /* สำคัญ: เพื่อให้ลูกค้ากดปุ่มทะลุหิมะได้ปกติ */
+            pointer-events: none;
             z-index: 1;
             background-image:
                 radial-gradient(3px 3px at 20px 30px, #ffffff, rgba(0,0,0,0)),
                 radial-gradient(4px 4px at 80px 120px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 150px 50px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 150px 50px, rgba(255,255,255,0.85), rgba(0,0,0,0)),
                 radial-gradient(4px 4px at 220px 180px, #ffffff, rgba(0,0,0,0)),
                 radial-gradient(3px 3px at 310px 90px, rgba(255,255,255,0.9), rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 360px 240px, #ffffff, rgba(0,0,0,0));
@@ -119,16 +195,15 @@
             animation: snowfall 8s linear infinite;
         }
 
-        /* หิมะเลเยอร์ที่ 2 ตกช้ากว่าเพื่อให้ดูมีมิติ */
         .snow-layer::after {
             content: "";
             position: absolute;
             inset: 0;
             background-image:
-                radial-gradient(2px 2px at 50px 80px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
-                radial-gradient(3px 3px at 180px 200px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
-                radial-gradient(2px 2px at 280px 40px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
-                radial-gradient(3px 3px at 340px 160px, rgba(255,255,255,0.7), rgba(0,0,0,0));
+                radial-gradient(2px 2px at 50px 80px, rgba(255,255,255,0.75), rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 180px 200px, rgba(255,255,255,0.65), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 280px 40px, rgba(255,255,255,0.85), rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 340px 160px, rgba(255,255,255,0.75), rgba(0,0,0,0));
             background-size: 350px 280px;
             animation: snowfall 13s linear infinite;
         }
@@ -138,31 +213,31 @@
                 background-position: 0px 0px;
             }
             100% {
-                background-position: 40px 300px; /* ตกเฉียงลงด้านล่างเล็กน้อย */
+                background-position: 40px 300px;
             }
         }
     </style>
 </head>
 <body class="bg-slate-200 flex justify-center m-0 p-0 font-sans">
 
-<div id="loading-overlay" class="fixed inset-0 bg-white/60 backdrop-blur-xl z-50 flex flex-col justify-center items-center">
+<div id="loading-overlay" class="fixed inset-0 bg-white/45 backdrop-blur-2xl z-50 flex flex-col justify-center items-center">
     <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
-    <p class="text-slate-600 text-sm">กำลังโหลดข้อมูลร้าน...</p>
+    <p class="text-slate-700 font-medium text-sm">กำลังโหลดข้อมูลร้าน...</p>
 </div>
 
-<!-- เปลี่ยน bg-bgLight เป็น christmas-bg -->
-<div class="w-full max-w-[400px] h-screen christmas-bg relative flex flex-col overflow-x-hidden border-x border-white/60">
+<!-- พื้นหลังหลัก -->
+<div class="w-full max-w-[400px] h-screen christmas-bg relative flex flex-col overflow-x-hidden border-x border-white/70">
     
-    <!-- ❄️ เพิ่มบรรทัดนี้: เลเยอร์หิมะตก -->
+    <!-- เลเยอร์หิมะตก -->
     <div class="snow-layer"></div>
 
-    <!-- ซ่อน Stepper ... (โค้ดเดิมคงไว้ทั้งหมด) -->
+    <!-- ซ่อน Stepper -->
     <div id="stepper-container" class="hidden"></div>
 
     <!-- Screen 1: เลือกวัน เวลา และบริการ -->
-    <div class="screen flex flex-col p-5 flex-grow pb-[160px] overflow-y-auto relative z-10" id="screen1">
+    <div class="screen flex flex-col p-5 flex-grow pb-[175px] overflow-y-auto relative z-10" id="screen1">
         <div class="content-card flex flex-col gap-2 mt-4">
-            <div id="calendar-header" class="text-left text-slate-700 font-bold text-[19px] px-1 tracking-wide mt-1"></div>
+            <div id="calendar-header" class="text-left text-slate-800 font-bold text-[19px] px-1 tracking-wide mt-1"></div>
             <div id="calendar-container" class="flex justify-between items-center text-center mt-2 overflow-x-auto gap-4 pb-2"></div>
         </div>
         
@@ -175,60 +250,60 @@
         </div>
     </div>
 
-    <!-- 🌟 Screen 2 (ดีไซน์ใหม่): ใส่เบอร์โทรเพื่อยืนยัน -->
-    <div class="screen hidden flex-col p-5 flex-grow pb-[180px] gap-4 mt-4 relative z-10" id="screen2">
+    <!-- 🌟 Screen 2 (Liquid Glass): ใส่เบอร์โทรเพื่อยืนยัน -->
+    <div class="screen hidden flex-col p-5 flex-grow pb-[185px] gap-4 mt-4 relative z-10" id="screen2">
         
-        <!-- Wrapper มัดรวม A กับกล่องน้ำเงินให้ติดกัน -->
+        <!-- Wrapper มัดรวม Carousel กับกล่องน้ำเงิน -->
         <div class="flex flex-col w-full relative">
             
-           <!-- ส่วน A: Carousel -->
-            <div class="w-full h-[150px] rounded-3xl overflow-hidden relative mb-3 bg-white/40 backdrop-blur-md border border-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_rgba(30,64,175,0.1)]" id="promo-carousel">
-                <!-- เปลี่ยนลิงก์รูปภาพใน src หรือเพิ่ม/ลดแท็ก <img> ได้ตามต้องการ -->
-                <div id="carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
-                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 1">
-                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 2">
-                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 3">
+           <!-- ส่วน A: Carousel กรอบกระจกใส -->
+            <div class="w-full h-[150px] rounded-[30px] overflow-hidden relative mb-3 p-1 ios-liquid-glass" id="promo-carousel">
+                <div class="w-full h-full rounded-[25px] overflow-hidden relative">
+                    <div id="carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 1">
+                        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 2">
+                        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 3">
+                    </div>
+                    
+                    <!-- จุดบอกตำแหน่งสไลด์ (Dots) -->
+                    <div id="carousel-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/25 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/40"></div>
                 </div>
-                
-                <!-- จุดบอกตำแหน่งสไลด์ (Dots) -->
-                <div id="carousel-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/20 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/30"></div>
             </div>
 
-            <!-- กล่องข้อมูลคิว (Blue Liquid Glass Card) -->
-            <div class="liquid-glass-blue rounded-3xl p-6 flex flex-col w-full relative z-0">
-                <h3 class="text-[#1877f2] font-bold text-[20px] text-center mb-4">คิวที่คุณเลือก</h3>
-                <!-- ข้อมูลจะถูกดึงมาแทรกตรงนี้โดย JS และคงรูปแบบ font-bold ตามเดิม -->
+            <!-- กล่องข้อมูลคิว (iOS Liquid Blue Card) -->
+            <div class="ios-liquid-blue rounded-[30px] p-6 flex flex-col w-full relative z-0">
+                <h3 class="text-[#007AFF] font-bold text-[20px] text-center mb-4">คิวที่คุณเลือก</h3>
                 <div class="text-left text-[15px] text-slate-800 flex flex-col gap-3 px-2" id="booking-preview"></div>
             </div>
             
         </div>
 
-        <!-- กล่องกรอกเบอร์โทร (Liquid Glass Card) -->
-        <div class="liquid-glass rounded-3xl p-6 flex flex-col items-center w-full">
+        <!-- กล่องกรอกเบอร์โทร (iOS Liquid Glass Card) -->
+        <div class="ios-liquid-glass rounded-[30px] p-6 flex flex-col items-center w-full">
             <h3 class="text-slate-800 font-medium text-[19px] mb-6">กรุณาใส่เบอร์โทร</h3>
-            <input type="tel" id="phone-input" class="w-[85%] text-[28px] text-center outline-none bg-transparent font-medium text-slate-800 placeholder-slate-400/80 tracking-[0.05em] border-b border-slate-500/40 focus:border-primary transition-colors pb-2" placeholder="08X-XXX-XXXX">
+            <input type="tel" id="phone-input" class="w-[85%] text-[28px] text-center outline-none bg-transparent font-medium text-slate-900 placeholder-slate-400/75 tracking-[0.05em] border-b border-slate-400/40 focus:border-primary transition-colors pb-2" placeholder="08X-XXX-XXXX">
             <p id="phone-error" class="text-red-500 text-sm mt-3 hidden">กรุณาระบุเบอร์โทรศัพท์</p>
         </div>
 
     </div>
 
     <!-- Screen 3: จองสำเร็จ -->
-    <div class="screen hidden flex-col p-6 flex-grow pb-[160px] relative z-10" id="screen3">
-        <div class="m-auto text-center liquid-glass p-10 rounded-[28px] w-full">
-            <h1 class="text-[38px] text-slate-800 font-medium leading-[1.2] m-0">จองคิว<br>เรียบร้อยค่ะ</h1>
+    <div class="screen hidden flex-col p-6 flex-grow pb-[175px] relative z-10" id="screen3">
+        <div class="m-auto text-center ios-liquid-glass p-10 rounded-[32px] w-full">
+            <h1 class="text-[38px] text-slate-900 font-medium leading-[1.2] m-0">จองคิว<br>เรียบร้อยค่ะ</h1>
             <p id="summary-text" class="text-slate-600 mt-6 text-[15px] leading-relaxed"></p>
         </div>
     </div>
 
-    <!-- Bottom Actions -->
-    <div id="bottom-actions" class="absolute bottom-0 left-0 w-full p-5 bg-white/55 backdrop-blur-xl border-t border-white/75 shadow-[0_-8px_28px_rgba(30,64,175,0.08)] box-border flex flex-col gap-3 z-20">
-        <button class="w-full py-3.5 px-4 liquid-btn-primary text-white rounded-full text-[17px] font-medium border border-white/50 hover:opacity-95 transition-all" onclick="validateStep1()">Next</button>
-        <div class="flex gap-3 w-full">
-            <a href="tel:0957356302" class="flex-[1.5] py-3.5 px-4 liquid-btn-outline border border-primary/70 text-primary rounded-full text-[16px] font-medium flex justify-center items-center gap-2 hover:bg-white/75 transition-all">
+    <!-- Bottom Floating Liquid Dock -->
+    <div id="bottom-actions" class="absolute bottom-3 left-3 right-3 p-3.5 rounded-[34px] ios-floating-dock box-border flex flex-col gap-2.5 z-20">
+        <button class="w-full py-3.5 px-4 ios-btn-primary text-white rounded-full text-[17px] font-medium active:scale-[0.98] transition-all" onclick="validateStep1()">Next</button>
+        <div class="flex gap-2.5 w-full">
+            <a href="tel:0957356302" class="flex-[1.5] py-3 px-4 ios-btn-glass text-primary rounded-full text-[16px] font-medium flex justify-center items-center gap-2 active:scale-[0.98] hover:bg-white/75 transition-all">
                 <span>จองคิวเวลาอื่น</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
             </a>
-            <button onclick="if(typeof liff !== 'undefined' && liff.isInClient()) liff.closeWindow();" class="flex-[0.5] py-3.5 px-4 liquid-btn-outline border border-primary/70 text-primary rounded-full text-[16px] font-medium flex justify-center items-center hover:bg-white/75 transition-all">
+            <button onclick="if(typeof liff !== 'undefined' && liff.isInClient()) liff.closeWindow();" class="flex-[0.5] py-3 px-4 ios-btn-glass text-primary rounded-full text-[16px] font-medium flex justify-center items-center active:scale-[0.98] hover:bg-white/75 transition-all">
                 แชท
             </button>
         </div>
@@ -243,7 +318,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
     import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-firestore.js";
 
-    // ค่า Config ของคุณ
     const firebaseConfig = {
       apiKey: "AIzaSyAZbfP5tDU1uw8AWnl2ps7VyJCyjp7Hucc",
       authDomain: "usnailsclub-booking.firebaseapp.com",
@@ -264,7 +338,6 @@
     const DAYS_TO_GENERATE = 7; 
 
     let shopData = { dates: [] };
-    // 🌟 อัปเดตตัวแปรเพิ่ม displayName และ pictureUrl
     let bookingForm = { phone: '', date: '', service: '', time: '', lineUserId: '', displayName: '', pictureUrl: '' };
     let realTimeBookings = []; 
 
@@ -281,7 +354,6 @@
                 if (liff.isInClient() || liff.isLoggedIn()) {
                     liff.getProfile().then(profile => {
                         bookingForm.lineUserId = profile.userId;
-                        // 🌟 ดึงข้อมูลชื่อและรูปโปรไฟล์เก็บไว้
                         bookingForm.displayName = profile.displayName;
                         bookingForm.pictureUrl = profile.pictureUrl;
                     }).catch(err => console.error("Error profile:", err));
@@ -304,22 +376,22 @@
                 
                 if (newStep === 1) {
                     bottomActions.innerHTML = `
-                        <button class="w-full py-3.5 px-4 liquid-btn-primary text-white rounded-full text-[17px] font-medium border border-white/50 hover:opacity-95 transition-all" onclick="validateStep1()">Next</button>
-                        <div class="flex gap-3 w-full">
-                            <a href="tel:0957356302" class="flex-[1.5] py-3.5 px-4 liquid-btn-outline border border-primary/70 text-primary rounded-full text-[16px] font-medium flex justify-center items-center gap-2 hover:bg-white/75 transition-all">
+                        <button class="w-full py-3.5 px-4 ios-btn-primary text-white rounded-full text-[17px] font-medium active:scale-[0.98] transition-all" onclick="validateStep1()">Next</button>
+                        <div class="flex gap-2.5 w-full">
+                            <a href="tel:0957356302" class="flex-[1.5] py-3 px-4 ios-btn-glass text-primary rounded-full text-[16px] font-medium flex justify-center items-center gap-2 active:scale-[0.98] hover:bg-white/75 transition-all">
                                 <span>จองคิวเวลาอื่น</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                             </a>
-                            <button onclick="if(typeof liff !== 'undefined' && liff.isInClient()) liff.closeWindow();" class="flex-[0.5] py-3.5 px-4 liquid-btn-outline border border-primary/70 text-primary rounded-full text-[16px] font-medium flex justify-center items-center hover:bg-white/75 transition-all">แชท</button>
+                            <button onclick="if(typeof liff !== 'undefined' && liff.isInClient()) liff.closeWindow();" class="flex-[0.5] py-3 px-4 ios-btn-glass text-primary rounded-full text-[16px] font-medium flex justify-center items-center active:scale-[0.98] hover:bg-white/75 transition-all">แชท</button>
                         </div>
                     `;
                 } else if (newStep === 2) {
                     bottomActions.innerHTML = `
-                        <button id="btn-next-step2" class="w-full py-3.5 px-4 liquid-btn-primary text-white rounded-full text-[17px] font-medium border border-white/50 hover:opacity-95 transition-all" onclick="validateStep2()">ยืนยันการจองคิว</button>
-                        <button class="w-full py-3.5 px-4 liquid-btn-outline border border-white/75 text-slate-600 rounded-full text-[17px] font-medium hover:bg-white/75 transition-all mt-1" onclick="window.myStepper.prev()">กลับไปแก้ไขเวลา</button>
+                        <button id="btn-next-step2" class="w-full py-3.5 px-4 ios-btn-primary text-white rounded-full text-[17px] font-medium active:scale-[0.98] transition-all" onclick="validateStep2()">ยืนยันการจองคิว</button>
+                        <button class="w-full py-3 px-4 ios-btn-glass text-slate-700 rounded-full text-[17px] font-medium active:scale-[0.98] hover:bg-white/75 transition-all" onclick="window.myStepper.prev()">กลับไปแก้ไขเวลา</button>
                     `;
                 } else if (newStep === 3) {
-                    bottomActions.innerHTML = `<button class="w-full py-3.5 px-4 liquid-btn-primary text-white rounded-full text-[17px] font-medium border border-white/50 hover:opacity-95 transition-all" onclick="closeAndSendMessage()">ยืนยันและปิดหน้าต่าง</button>`;
+                    bottomActions.innerHTML = `<button class="w-full py-3.5 px-4 ios-btn-primary text-white rounded-full text-[17px] font-medium active:scale-[0.98] transition-all" onclick="closeAndSendMessage()">ยืนยันและปิดหน้าต่าง</button>`;
                 }
             }
         });
@@ -417,7 +489,7 @@
             
             if (d.isClosed) {
                 wrapper.innerHTML = `
-                    <div class="cal-day-text text-red-400">ปิด</div>
+                    <div class="cal-day-text text-rose-500">ปิด</div>
                     <div class="cal-date disabled">${d.dateNum}</div>
                 `;
             } else {
@@ -465,7 +537,7 @@
         const timesForToday = getTimesForDate(selectedDateFull);
 
         if (timesForToday.length === 0) {
-            container.innerHTML = '<p class="w-full text-center text-slate-400 mt-4">ไม่มีรอบเวลาให้บริการในวันนี้</p>';
+            container.innerHTML = '<p class="w-full text-center text-slate-500 mt-4">ไม่มีรอบเวลาให้บริการในวันนี้</p>';
             return;
         }
 
@@ -545,9 +617,9 @@
             return;
         }
         document.getElementById('booking-preview').innerHTML = 
-            `<p>บริการ: <span class="font-bold text-slate-900">${bookingForm.service}</span></p>
-             <p>วันที่: <span class="font-bold text-slate-900">${bookingForm.date}</span></p>
-             <p>เวลา: <span class="font-bold text-slate-900">${bookingForm.time}</span></p>`;
+            `<p>บริการ: <span class="font-bold text-slate-950">${bookingForm.service}</span></p>
+             <p>วันที่: <span class="font-bold text-slate-950">${bookingForm.date}</span></p>
+             <p>เวลา: <span class="font-bold text-slate-950">${bookingForm.time}</span></p>`;
         window.myStepper.next();
     }
 
@@ -565,7 +637,6 @@
         btnNext.disabled = true;
 
         try {
-            // 🌟 เพิ่ม displayName และ pictureUrl ลงในเอกสาร Firebase
             await addDoc(collection(db, "bookings"), {
                 phone: bookingForm.phone,
                 service: bookingForm.service,
@@ -619,7 +690,6 @@
         let currentIndex = 0;
         let startX = 0;
 
-        // สร้างจุด Indicator ตามจำนวนรูปภาพอัตโนมัติ
         dotsContainer.innerHTML = '';
         for (let i = 0; i < totalSlides; i++) {
             const dot = document.createElement('button');
@@ -637,10 +707,8 @@
             });
         }
 
-        // เลื่อนอัตโนมัติทุก 3.5 วินาที
         let autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3500);
 
-        // รองรับการปัดนิ้วซ้าย-ขวาบนมือถือ
         track.addEventListener('touchstart', (e) => {
             startX = e.touches[0].clientX;
             clearInterval(autoSlide);

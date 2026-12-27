@@ -188,22 +188,6 @@
             white-space: nowrap;
         }
 
-        /* Carousel Track & Slide ขนาดคงที่ */
-        #carousel-track {
-            display: flex;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.5s ease-out;
-        }
-        #carousel-track img {
-            flex: 0 0 100%;
-            width: 100%;
-            min-width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
         /* เลเยอร์หิมะตก (Pure CSS) */
         .snow-layer {
             position: absolute;
@@ -238,19 +222,6 @@
             0% { background-position: 0px 0px; }
             100% { background-position: 40px 300px; }
         }
-
-        /* เอฟเฟกต์สั่น (Error Shake) */
-        @keyframes error-shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-
-        .shake-error {
-            animation: error-shake 0.4s ease-in-out;
-            border-color: rgba(239, 68, 68, 0.85) !important;
-            box-shadow: 0 12px 28px rgba(239, 68, 68, 0.2) !important;
-        }
     </style>
 </head>
 <body class="bg-slate-200 flex justify-center items-start sm:items-center min-h-[100dvh] m-0 p-0 sm:p-4 font-sans">
@@ -281,19 +252,19 @@
     </div>
 
     <!-- Screen 2: รายละเอียดการจอง (ตามภาพแนบ + Liquid Glass) -->
-    <div class="screen p-4 sm:p-5 pb-[148px] gap-3.5 overflow-y-auto relative z-10" id="screen2">
+    <div class="screen p-4 sm:p-5 pb-[120px] gap-3.5 overflow-y-auto relative z-10" id="screen2">
         <!-- Header รายละเอียด -->
         <div class="flex items-center justify-between pt-1 pb-1">
             <button type="button" onclick="window.myStepper.prev()" class="w-10 h-10 rounded-full ios-glass flex items-center justify-center text-slate-800 active:scale-95 transition-transform" aria-label="ย้อนกลับ">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
             </button>
             <h2 class="text-[20px] font-medium text-slate-900">รายละเอียด</h2>
-            <button type="button" onclick="document.getElementById('phone-input').focus()" class="w-10 h-10 rounded-full ios-glass flex items-center justify-center text-slate-800 active:scale-95 transition-transform" aria-label="ตัวเลือกเพิ่มเติม">
+            <div class="w-10 h-10 rounded-full ios-glass flex items-center justify-center text-slate-800" aria-hidden="true">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="18" cy="12" r="1.8"></circle></svg>
-            </button>
+            </div>
         </div>
 
-        <!-- การ์ด 1: ช่าง & บริการ (อิงภาพแนบ) -->
+        <!-- การ์ด 1: ช่าง & บริการ -->
         <div class="ios-glass rounded-[26px] p-5 flex flex-col gap-3">
             <div class="flex items-center gap-3.5">
                 <div class="w-14 h-14 rounded-full bg-slate-200/90 border border-white/80 shrink-0 overflow-hidden flex items-center justify-center">
@@ -313,7 +284,7 @@
             </div>
         </div>
 
-        <!-- การ์ด 2: วันที่ / เวลา / สถานที่ + Map (อิงภาพแนบ) -->
+        <!-- การ์ด 2: วันที่ / เวลา / สถานที่ + Map -->
         <div class="ios-glass rounded-[26px] p-5 flex flex-col gap-4">
             <div class="flex items-start gap-3">
                 <svg class="w-5 h-5 text-slate-800 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3" stroke-width="1.6"></rect><path stroke-width="1.6" d="M16 2v4M8 2v4M3 10h18"></path></svg>
@@ -344,7 +315,7 @@
             </div>
         </div>
 
-        <!-- การ์ด 3: Total / จ่ายที่ร้านทำเล็บ (อิงภาพแนบ) -->
+        <!-- การ์ด 3: Total / จ่ายที่ร้านทำเล็บ -->
         <div class="ios-glass rounded-[24px] px-5 py-4 flex items-center justify-between">
             <div class="leading-snug">
                 <div class="text-[15px] text-slate-900 font-normal">Total</div>
@@ -353,28 +324,11 @@
             <div class="text-[16px] text-slate-900 font-normal">350.-</div>
         </div>
 
-        <!-- ปุ่ม add to calendar (อิงภาพแนบ) -->
+        <!-- ปุ่ม add to calendar -->
         <button type="button" onclick="addBookingToCalendar()" class="ios-glass rounded-[24px] px-5 py-4 flex items-center gap-3.5 text-slate-900 text-[16px] font-normal w-full text-left active:scale-[0.99] transition-transform">
             <svg class="w-5 h-5 text-slate-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3" stroke-width="1.6"></rect><path stroke-width="1.6" d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"></path></svg>
             <span>add to calendar</span>
         </button>
-
-        <!-- กล่องกรอกเบอร์โทร + Error Shake -->
-        <div id="phone-card" class="ios-glass rounded-[26px] p-5 flex flex-col items-center w-full transition-all duration-300">
-            <h3 class="text-slate-800 font-medium text-[17px] mb-3">กรุณาใส่เบอร์โทรเพื่อยืนยัน</h3>
-            <input type="tel" id="phone-input" class="w-full max-w-[300px] text-[24px] text-center outline-none bg-transparent font-medium text-slate-900 placeholder-slate-400/80 tracking-[0.05em] border-b border-slate-500/35 focus:border-[#007aff] transition-colors pb-1.5" placeholder="08X-XXX-XXXX">
-            <p id="phone-error" class="text-red-500 text-sm mt-2.5 hidden font-medium">กรุณาระบุเบอร์โทรศัพท์</p>
-        </div>
-
-        <!-- Carousel โปรโมชัน -->
-        <div class="w-full h-[140px] rounded-[26px] overflow-hidden relative ios-glass shrink-0" id="promo-carousel">
-            <div id="carousel-track">
-                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Slide 1">
-                <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=80" alt="Slide 2">
-                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" alt="Slide 3">
-            </div>
-            <div id="carousel-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-slate-900/25 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/40"></div>
-        </div>
     </div>
 
     <!-- Screen 3: จองสำเร็จ -->
@@ -434,7 +388,7 @@
     window.selectDate = selectDate;
     window.selectTime = selectTime;
     window.validateStep1 = validateStep1;
-    window.validateStep2 = validateStep2;
+    window.confirmBooking = confirmBooking;
     window.closeAndSendMessage = closeAndSendMessage;
     window.addBookingToCalendar = addBookingToCalendar;
 
@@ -520,7 +474,7 @@
                     `;
                 } else if (newStep === 2) {
                     bottomActions.innerHTML = `
-                        <button id="btn-next-step2" class="w-full py-3.5 px-4 ios-pill-primary text-white rounded-full text-[18px] font-medium active:scale-[0.98] transition-all" onclick="validateStep2()">ยืนยันการจองคิว</button>
+                        <button id="btn-confirm-booking" class="w-full py-3.5 px-4 ios-pill-primary text-white rounded-full text-[18px] font-medium active:scale-[0.98] transition-all" onclick="confirmBooking()">ยืนยันการจองคิว</button>
                     `;
                 } else if (newStep === 3) {
                     bottomActions.innerHTML = `<button class="w-full py-3.5 px-4 ios-pill-primary text-white rounded-full text-[17px] font-medium active:scale-[0.98] transition-all" onclick="closeAndSendMessage()">ยืนยันและปิดหน้าต่าง</button>`;
@@ -754,43 +708,14 @@
         window.myStepper.next();
     }
 
-    async function validateStep2() {
-        const phoneInput = document.getElementById('phone-input');
-        const phoneCard = document.getElementById('phone-card');
-        const phoneError = document.getElementById('phone-error');
-        const phone = phoneInput.value.trim();
-
-        if (!phone) {
-            phoneError.classList.remove('hidden');
-            phoneInput.classList.add('border-red-500');
-            phoneInput.focus();
-
-            phoneCard.classList.remove('shake-error');
-            void phoneCard.offsetWidth;
-            phoneCard.classList.add('shake-error');
-
-            phoneInput.oninput = () => {
-                if (phoneInput.value.trim()) {
-                    phoneError.classList.add('hidden');
-                    phoneInput.classList.remove('border-red-500');
-                    phoneCard.classList.remove('shake-error');
-                }
-            };
-            return;
-        }
-
-        phoneError.classList.add('hidden');
-        phoneInput.classList.remove('border-red-500');
-        phoneCard.classList.remove('shake-error');
-        bookingForm.phone = phone;
-        
-        const btnNext = document.getElementById('btn-next-step2');
-        btnNext.innerText = "กำลังบันทึกข้อมูล...";
-        btnNext.disabled = true;
+    async function confirmBooking() {
+        const btnConfirm = document.getElementById('btn-confirm-booking');
+        btnConfirm.innerText = "กำลังบันทึกข้อมูล...";
+        btnConfirm.disabled = true;
 
         try {
             await addDoc(collection(db, "bookings"), {
-                phone: bookingForm.phone,
+                phone: bookingForm.phone || "",
                 service: bookingForm.service,
                 date: bookingForm.date,
                 time: bookingForm.time,
@@ -802,14 +727,14 @@
             });
             
             document.getElementById('summary-text').innerText = 
-                `เบอร์: ${bookingForm.phone}\nบริการ: ${bookingForm.service}\nวันที่: ${bookingForm.date} เวลา ${bookingForm.time}`;
+                `บริการ: ${bookingForm.service}\nวันที่: ${bookingForm.date} เวลา ${bookingForm.time}`;
             window.myStepper.next(); 
 
         } catch (error) {
             console.error("Error:", error);
             alert("บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่");
-            btnNext.innerText = "ยืนยันการจองคิว";
-            btnNext.disabled = false;
+            btnConfirm.innerText = "ยืนยันการจองคิว";
+            btnConfirm.disabled = false;
         }
     }
 
@@ -830,51 +755,6 @@
             location.reload(); 
         }
     }
-
-    function initCarousel() {
-        const track = document.getElementById('carousel-track');
-        const dotsContainer = document.getElementById('carousel-dots');
-        if (!track || !dotsContainer) return;
-
-        const slides = track.children;
-        const totalSlides = slides.length;
-        let currentIndex = 0;
-        let startX = 0;
-
-        dotsContainer.innerHTML = '';
-        for (let i = 0; i < totalSlides; i++) {
-            const dot = document.createElement('button');
-            dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'w-5 bg-white' : 'w-1.5 bg-white/55'}`;
-            dot.onclick = () => goToSlide(i);
-            dotsContainer.appendChild(dot);
-        }
-
-        function goToSlide(index) {
-            currentIndex = (index + totalSlides) % totalSlides;
-            track.style.transform = `translateX(-${currentIndex * 100}%)`;
-            
-            Array.from(dotsContainer.children).forEach((dot, i) => {
-                dot.className = `h-1.5 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-5 bg-white' : 'w-1.5 bg-white/55'}`;
-            });
-        }
-
-        let autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3500);
-
-        track.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            clearInterval(autoSlide);
-        }, { passive: true });
-
-        track.addEventListener('touchend', (e) => {
-            const diff = startX - e.changedTouches[0].clientX;
-            if (Math.abs(diff) > 40) {
-                goToSlide(diff > 0 ? currentIndex + 1 : currentIndex - 1);
-            }
-            autoSlide = setInterval(() => goToSlide(currentIndex + 1), 3500);
-        });
-    }
-
-    initCarousel();
 </script>
 
 </body>

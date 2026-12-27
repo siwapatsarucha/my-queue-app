@@ -248,6 +248,19 @@
             0% { background-position: 0px 0px; }
             100% { background-position: 40px 300px; }
         }
+
+        /* เอฟเฟกต์สั่น (Error Shake) */
+        @keyframes error-shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake-error {
+            animation: error-shake 0.4s ease-in-out;
+            border-color: rgba(239, 68, 68, 0.85) !important;
+            box-shadow: 0 12px 28px rgba(239, 68, 68, 0.2) !important;
+        }
     </style>
 </head>
 <body class="bg-slate-200 flex justify-center items-start sm:items-center min-h-[100dvh] m-0 p-0 sm:p-4 font-sans">
@@ -295,10 +308,10 @@
             </div>
         </div>
 
-        <div class="ios-glass rounded-[28px] p-5 sm:p-6 flex flex-col items-center w-full">
+        <div id="phone-card" class="ios-glass rounded-[28px] p-5 sm:p-6 flex flex-col items-center w-full transition-all duration-300">
             <h3 class="text-slate-800 font-medium text-[19px] mb-5">กรุณาใส่เบอร์โทร</h3>
             <input type="tel" id="phone-input" class="w-full max-w-[300px] text-[26px] sm:text-[28px] text-center outline-none bg-transparent font-medium text-slate-900 placeholder-slate-400/80 tracking-[0.05em] border-b border-slate-500/35 focus:border-[#007aff] transition-colors pb-2" placeholder="08X-XXX-XXXX">
-            <p id="phone-error" class="text-red-500 text-sm mt-3 hidden">กรุณาระบุเบอร์โทรศัพท์</p>
+            <p id="phone-error" class="text-red-500 text-sm mt-3 hidden font-medium">กรุณาระบุเบอร์โทรศัพท์</p>
         </div>
     </div>
 
@@ -448,7 +461,7 @@
         
         for (let i = 0; i < DAYS_TO_GENERATE; i++) {
             let d = new Date(today);
-            d.setDate(d.getDate() + i);
+            d.setDate(today.getDate() + i);
             let fullDate = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
             
             dates.push({
@@ -642,12 +655,35 @@
     }
 
     async function validateStep2() {
-        const phone = document.getElementById('phone-input').value.trim();
-        if(!phone) {
-            document.getElementById('phone-error').classList.remove('hidden');
+        const phoneInput = document.getElementById('phone-input');
+        const phoneCard = document.getElementById('phone-card');
+        const phoneError = document.getElementById('phone-error');
+        const phone = phoneInput.value.trim();
+
+        if (!phone) {
+            phoneError.classList.remove('hidden');
+            phoneInput.classList.add('border-red-500');
+            phoneInput.focus();
+
+            // รีเซ็ตและสั่งสั่นใหม่ทุกครั้งที่กด
+            phoneCard.classList.remove('shake-error');
+            void phoneCard.offsetWidth; // บังคับให้เบราว์เซอร์เริ่ม animation ใหม่
+            phoneCard.classList.add('shake-error');
+
+            // เอาขอบแดงออกเมื่อเริ่มพิมพ์
+            phoneInput.oninput = () => {
+                if (phoneInput.value.trim()) {
+                    phoneError.classList.add('hidden');
+                    phoneInput.classList.remove('border-red-500');
+                    phoneCard.classList.remove('shake-error');
+                }
+            };
             return;
         }
-        document.getElementById('phone-error').classList.add('hidden');
+
+        phoneError.classList.add('hidden');
+        phoneInput.classList.remove('border-red-500');
+        phoneCard.classList.remove('shake-error');
         bookingForm.phone = phone;
         
         const btnNext = document.getElementById('btn-next-step2');

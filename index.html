@@ -19,43 +19,21 @@
             }
         }
     </script>
-    <style type="text/tailwindcss">
-        @layer components {
-            .chip {
-                @apply px-5 py-2.5 rounded-full text-[13px] text-slate-800 cursor-pointer transition-all duration-200 border border-white/75 bg-white/65 shadow-[0_2px_10px_rgba(15,23,42,0.06)];
-            }
-            .chip.active {
-                @apply bg-[#007aff] text-white border-white/80 shadow-[0_8px_20px_rgba(0,122,255,0.32)];
-            }
-            .time-slot {
-                @apply px-4 py-2 rounded-2xl text-[13px] text-slate-800 cursor-pointer transition-all border border-white/75 bg-white/65 shadow-[0_2px_10px_rgba(15,23,42,0.06)];
-            }
-            .time-slot.active {
-                @apply bg-[#007aff] text-white border-white/80 shadow-[0_8px_20px_rgba(0,122,255,0.32)];
-            }
-            .time-slot.disabled {
-                @apply line-through text-slate-400 bg-white/35 border-white/40 shadow-none cursor-not-allowed;
-                pointer-events: none;
-            }
-            .cal-date {
-                @apply w-11 h-11 rounded-full flex justify-center items-center text-sm text-slate-800 cursor-pointer transition-all border border-transparent hover:bg-white/60;
-            }
-            .cal-date.active {
-                @apply bg-[#007aff] text-white border-white/80 font-medium shadow-[0_8px_18px_rgba(0,122,255,0.34)];
-            }
-            .cal-date.disabled {
-                @apply bg-transparent text-red-400/80 cursor-not-allowed border-transparent hover:bg-transparent;
-                pointer-events: none;
-            }
-            .cal-day-text {
-                @apply text-xs text-slate-600 font-medium mb-2;
-            }
-            .content-card {
-                @apply rounded-[28px] p-5 mb-4 relative overflow-hidden ios-glass;
-            }
-        }
-    </style>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        /* คุมการแสดงผลของแต่ละหน้า กันซ้อนกันเมื่อ Tailwind CDN พลาด */
+        .screen {
+            display: none;
+            flex-direction: column;
+            flex: 1 1 auto;
+        }
+        .screen.is-active {
+            display: flex;
+        }
+
         /* พื้นหลังโทนคริสต์มาส-ฤดูหนาว + แสงฟองกระจกสไตล์ iOS */
         .christmas-bg {
             background:
@@ -67,32 +45,19 @@
 
         /* แผ่นกระจก iOS Liquid Glass พร้อมขอบ Specular ด้านบน */
         .ios-glass {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.46) 100%);
-            backdrop-filter: blur(28px) saturate(190%) brightness(1.04);
-            -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.04);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.48) 100%);
+            backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
+            -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
             border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow:
                 0 16px 36px rgba(15, 23, 42, 0.09),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
-        .ios-glass::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 28%);
-            mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            padding: 1px;
-        }
-
         .ios-glass-blue {
-            background: linear-gradient(160deg, rgba(219, 238, 255, 0.86) 0%, rgba(186, 224, 255, 0.58) 100%);
-            backdrop-filter: blur(28px) saturate(190%) brightness(1.03);
-            -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.03);
+            background: linear-gradient(160deg, rgba(219, 238, 255, 0.88) 0%, rgba(186, 224, 255, 0.62) 100%);
+            backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
+            -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
             border: 1px solid rgba(255, 255, 255, 0.88);
             box-shadow:
                 0 16px 34px rgba(0, 122, 255, 0.13),
@@ -108,13 +73,126 @@
         }
 
         .ios-pill-glass {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.52) 100%);
-            backdrop-filter: blur(22px) saturate(180%);
-            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 100%);
+            backdrop-filter: blur(18px) saturate(175%);
+            -webkit-backdrop-filter: blur(18px) saturate(175%);
             border: 1px solid rgba(255, 255, 255, 0.88);
             box-shadow:
                 0 8px 20px rgba(15, 23, 42, 0.08),
                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .content-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 16px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.48) 100%);
+            backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
+            -webkit-backdrop-filter: blur(24px) saturate(185%) brightness(1.03);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 16px 36px rgba(15, 23, 42, 0.09),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .chip {
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 13px;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.68);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+        .chip.active {
+            background: #007aff;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.32);
+        }
+
+        .time-slot {
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.68);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+        .time-slot.active {
+            background: #007aff;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.32);
+        }
+        .time-slot.disabled {
+            text-decoration: line-through;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: none;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .cal-date {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .cal-date:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .cal-date.active {
+            background: #007aff;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            box-shadow: 0 8px 18px rgba(0, 122, 255, 0.34);
+        }
+        .cal-date.disabled {
+            background: transparent;
+            color: rgba(248, 113, 113, 0.85);
+            cursor: not-allowed;
+            border-color: transparent;
+            pointer-events: none;
+        }
+        .cal-day-text {
+            font-size: 12px;
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        /* Carousel Track & Slide ขนาดคงที่ */
+        #carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-out;
+        }
+        #carousel-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         /* เลเยอร์หิมะตก (Pure CSS) */
@@ -155,17 +233,17 @@
 </head>
 <body class="bg-slate-200 flex justify-center m-0 p-0 font-sans">
 
-<div id="loading-overlay" class="fixed inset-0 bg-white/60 backdrop-blur-xl z-50 flex flex-col justify-center items-center">
+<div id="loading-overlay" class="fixed inset-0 bg-white/75 backdrop-blur-xl z-50 flex flex-col justify-center items-center">
     <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
     <p class="text-slate-600 text-sm">กำลังโหลดข้อมูลร้าน...</p>
 </div>
 
-<div class="w-full max-w-[400px] h-screen christmas-bg relative flex flex-col overflow-x-hidden border-x border-white/70">
+<div class="w-full max-w-[400px] h-screen christmas-bg relative flex flex-col overflow-hidden border-x border-white/70">
     <div class="snow-layer"></div>
     <div id="stepper-container" class="hidden"></div>
 
     <!-- Screen 1: เลือกวัน เวลา และบริการ -->
-    <div class="screen flex flex-col p-5 flex-grow pb-[168px] overflow-y-auto relative z-10" id="screen1">
+    <div class="screen is-active p-5 pb-[168px] overflow-y-auto relative z-10" id="screen1">
         <div class="content-card flex flex-col gap-2 mt-4">
             <div id="calendar-header" class="text-left text-slate-800 font-bold text-[19px] px-1 tracking-wide mt-1"></div>
             <div id="calendar-container" class="flex justify-between items-center text-center mt-2 overflow-x-auto gap-4 pb-2"></div>
@@ -181,13 +259,13 @@
     </div>
 
     <!-- Screen 2: ใส่เบอร์โทรเพื่อยืนยัน -->
-    <div class="screen hidden flex-col p-5 flex-grow pb-[186px] gap-4 mt-4 relative z-10" id="screen2">
+    <div class="screen p-5 pb-[186px] gap-4 mt-4 overflow-y-auto relative z-10" id="screen2">
         <div class="flex flex-col w-full relative">
             <div class="w-full h-[150px] rounded-[28px] overflow-hidden relative mb-3 ios-glass" id="promo-carousel">
-                <div id="carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
-                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 1">
-                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 2">
-                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" class="w-full h-full object-cover flex-shrink-0" alt="Slide 3">
+                <div id="carousel-track">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Slide 1">
+                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=80" alt="Slide 2">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" alt="Slide 3">
                 </div>
                 <div id="carousel-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-slate-900/25 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/40"></div>
             </div>
@@ -206,7 +284,7 @@
     </div>
 
     <!-- Screen 3: จองสำเร็จ -->
-    <div class="screen hidden flex-col p-6 flex-grow pb-[168px] relative z-10" id="screen3">
+    <div class="screen p-6 pb-[168px] relative z-10" id="screen3">
         <div class="m-auto text-center ios-glass p-10 rounded-[32px] w-full">
             <h1 class="text-[38px] text-slate-900 font-medium leading-[1.2] m-0">จองคิว<br>เรียบร้อยค่ะ</h1>
             <p id="summary-text" class="text-slate-600 mt-6 text-[15px] leading-relaxed"></p>
@@ -265,6 +343,14 @@
     window.validateStep2 = validateStep2;
     window.closeAndSendMessage = closeAndSendMessage;
 
+    function showScreen(stepNumber) {
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('is-active');
+        });
+        const target = document.getElementById('screen' + stepNumber);
+        if (target) target.classList.add('is-active');
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         liff.init({ liffId: LIFF_ID })
             .then(() => {
@@ -283,11 +369,7 @@
             steps: ['Start', 'Step2', 'Finish'],
             initialStep: 1,
             onStepChange: function(newStep) {
-                document.querySelectorAll('.screen').forEach(screen => {
-                    screen.classList.remove('flex'); screen.classList.add('hidden');
-                });
-                document.getElementById('screen' + newStep).classList.remove('hidden');
-                document.getElementById('screen' + newStep).classList.add('flex');
+                showScreen(newStep);
 
                 const bottomActions = document.getElementById('bottom-actions');
                 
@@ -486,7 +568,7 @@
         
         if (bookingForm.time) {
             const isStillAvailable = Array.from(container.children).some(el => el.innerText === bookingForm.time && !el.classList.contains('disabled'));
-            const isScreen1Visible = document.getElementById('screen1').classList.contains('flex');
+            const isScreen1Visible = document.getElementById('screen1').classList.contains('is-active');
             
             if (!isStillAvailable && isScreen1Visible) { 
                 bookingForm.time = ''; 

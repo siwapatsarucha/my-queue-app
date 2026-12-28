@@ -251,7 +251,7 @@
         </div>
     </div>
 
-    <!-- Screen 2: รายละเอียดการจอง (ตามภาพแนบ + Liquid Glass) -->
+    <!-- Screen 2: รายละเอียดการจอง (Liquid Glass) -->
     <div class="screen p-4 sm:p-5 pb-[120px] gap-3.5 overflow-y-auto relative z-10" id="screen2">
         <!-- Header รายละเอียด -->
         <div class="flex items-center justify-between pt-1 pb-1">
@@ -306,12 +306,12 @@
                 <div class="flex items-start gap-3">
                     <svg class="w-5 h-5 text-slate-800 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.35-6-10a6 6 0 1112 0c0 4.65-6 10-6 10z"></path><circle cx="12" cy="11" r="2" stroke-width="1.6"></circle></svg>
                     <div class="leading-snug">
-                        <div class="text-[13px] text-slate-400">US Nails Club</div>
+                        <div class="text-[13px] text-slate-400">Nails Salon</div>
                         <div class="text-[15px] text-slate-900 font-normal">Paradise Park</div>
-                        <div class="text-[13px] text-slate-400">61 ถ. ศรีนครินทร์ แขวงหนองบอน เขตประเวศ กรุงเทพมหานคร 10250</div>
+                        <div class="text-[13px] text-slate-400">55/5 ศรีนคริน ประเวศ บางบอน</div>
                     </div>
                 </div>
-                <a href="https://maps.app.goo.gl/5UuNeEkqMDmfeF3n7" target="_blank" rel="noopener noreferrer" class="text-[15px] text-slate-900 font-normal pt-5 shrink-0 hover:text-primary transition-colors">Map</a>
+                <a href="https://maps.google.com/?q=Paradise+Park+Srinagarindra" target="_blank" rel="noopener noreferrer" class="text-[15px] text-slate-900 font-normal pt-5 shrink-0 hover:text-primary transition-colors">Map</a>
             </div>
         </div>
 
@@ -324,8 +324,8 @@
             <div class="text-[16px] text-slate-900 font-normal">350.-</div>
         </div>
 
-        <!-- ปุ่ม add to calendar -->
-        <button type="button" onclick="addBookingToCalendar()" class="ios-glass rounded-[24px] px-5 py-4 flex items-center gap-3.5 text-slate-900 text-[16px] font-normal w-full text-left active:scale-[0.99] transition-transform">
+        <!-- ปุ่ม add to calendar (เปิด Action Sheet เลือก Google / Apple) -->
+        <button type="button" onclick="openCalendarModal()" class="ios-glass rounded-[24px] px-5 py-4 flex items-center gap-3.5 text-slate-900 text-[16px] font-normal w-full text-left active:scale-[0.99] transition-transform">
             <svg class="w-5 h-5 text-slate-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3" stroke-width="1.6"></rect><path stroke-width="1.6" d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"></path></svg>
             <span>add to calendar</span>
         </button>
@@ -349,6 +349,24 @@
             </a>
             <button onclick="if(typeof liff !== 'undefined' && liff.isInClient()) liff.closeWindow();" class="flex-[0.5] py-3 px-4 ios-pill-glass text-[#007aff] rounded-full text-[15px] font-medium flex justify-center items-center active:scale-[0.98] transition-all">
                 แชท
+            </button>
+        </div>
+    </div>
+
+    <!-- Action Sheet เลือกปฏิทิน (iOS Style) -->
+    <div id="calendar-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-sm flex items-end justify-center p-3" onclick="if(event.target === this) closeCalendarModal()">
+        <div class="w-full max-w-[420px] flex flex-col gap-2.5">
+            <div class="ios-glass rounded-[24px] overflow-hidden flex flex-col divide-y divide-slate-400/20">
+                <div class="py-3 text-center text-[13px] text-slate-500 font-medium">เลือกปฏิทินที่ต้องการบันทึก</div>
+                <button type="button" onclick="openGoogleCalendar()" class="py-4 text-[17px] text-[#007aff] font-medium active:bg-white/60 transition-colors">
+                    Google Calendar
+                </button>
+                <button type="button" onclick="downloadIcsCalendar()" class="py-4 text-[17px] text-[#007aff] font-medium active:bg-white/60 transition-colors">
+                    Apple Calendar (.ics)
+                </button>
+            </div>
+            <button type="button" onclick="closeCalendarModal()" class="ios-glass rounded-[20px] py-3.5 text-[17px] text-slate-800 font-semibold active:scale-[0.98] transition-transform">
+                ยกเลิก
             </button>
         </div>
     </div>
@@ -390,7 +408,10 @@
     window.validateStep1 = validateStep1;
     window.confirmBooking = confirmBooking;
     window.closeAndSendMessage = closeAndSendMessage;
-    window.addBookingToCalendar = addBookingToCalendar;
+    window.openCalendarModal = openCalendarModal;
+    window.closeCalendarModal = closeCalendarModal;
+    window.openGoogleCalendar = openGoogleCalendar;
+    window.downloadIcsCalendar = downloadIcsCalendar;
 
     function showScreen(stepNumber) {
         document.querySelectorAll('.screen').forEach(screen => {
@@ -409,29 +430,101 @@
         return `วัน${days[d.getDay()]}, ${d.getDate()}${months[d.getMonth()]}`;
     }
 
-    function addBookingToCalendar() {
+    function openCalendarModal() {
+        document.getElementById('calendar-modal').classList.remove('hidden');
+    }
+
+    function closeCalendarModal() {
+        document.getElementById('calendar-modal').classList.add('hidden');
+    }
+
+    function getBookingDateTimes(durationMinutes = 45) {
+        const parts = (bookingForm.date || '').split('/');
+        if (parts.length !== 3) return null;
+
+        const day = parseInt(parts[0], 10);
+        const month = parseInt(parts[1], 10) - 1;
+        let year = parseInt(parts[2], 10);
+        if (year > 2400) year -= 543;
+
+        const match = (bookingForm.time || '').match(/(\d{1,2})[.:](\d{2})/);
+        const hour = match ? parseInt(match[1], 10) : 11;
+        const minute = match ? parseInt(match[2], 10) : 0;
+
+        const start = new Date(year, month, day, hour, minute, 0);
+        const end = new Date(start.getTime() + durationMinutes * 60000);
+        return { start, end };
+    }
+
+    function formatUtcForCal(d) {
+        return (
+            d.getUTCFullYear() +
+            String(d.getUTCMonth() + 1).padStart(2, '0') +
+            String(d.getUTCDate()).padStart(2, '0') +
+            'T' +
+            String(d.getUTCHours()).padStart(2, '0') +
+            String(d.getUTCMinutes()).padStart(2, '0') +
+            '00Z'
+        );
+    }
+
+    function openGoogleCalendar() {
+        closeCalendarModal();
         const title = `จองคิวทำเล็บ: ${bookingForm.service || 'บริการทำเล็บ'}`;
         const location = 'Paradise Park 55/5 ศรีนคริน ประเวศ บางบอน';
-        const icsContent = [
+        const details = `วันที่ ${bookingForm.date || '-'} เวลา ${bookingForm.time || '-'}`;
+        const range = getBookingDateTimes(45);
+
+        const params = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: title,
+            details,
+            location,
+            ...(range ? { dates: `${formatUtcForCal(range.start)}/${formatUtcForCal(range.end)}` } : {})
+        });
+        const googleCalUrl = `https://calendar.google.com/calendar/render?${params.toString()}`;
+
+        if (typeof liff !== 'undefined' && liff.isInClient()) {
+            liff.openWindow({ url: googleCalUrl, external: true });
+            return;
+        }
+        window.open(googleCalUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function downloadIcsCalendar() {
+        closeCalendarModal();
+        const range = getBookingDateTimes(45);
+        const title = `จองคิวทำเล็บ: ${bookingForm.service || 'บริการทำเล็บ'}`;
+        const location = 'Paradise Park 55/5 ศรีนคริน ประเวศ บางบอน';
+
+        const lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
+            'PRODID:-//usnailsclub//Booking//TH',
             'BEGIN:VEVENT',
+            `UID:${Date.now()}@usnailsclub`,
+            ...(range ? [`DTSTART:${formatUtcForCal(range.start)}`, `DTEND:${formatUtcForCal(range.end)}`] : []),
             `SUMMARY:${title}`,
-            `DESCRIPTION:วันที่ ${bookingForm.date} เวลา ${bookingForm.time}`,
+            `DESCRIPTION:บริการ ${bookingForm.service || '-'} (${bookingForm.date} ${bookingForm.time})`,
             `LOCATION:${location}`,
             'END:VEVENT',
             'END:VCALENDAR'
-        ].join('\r\n');
+        ];
 
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
+
+        if (typeof liff !== 'undefined' && liff.isInClient()) {
+            alert('หากอยู่ในแอป LINE แล้วไม่ดาวน์โหลดไฟล์ .ics แนะนำให้เลือก Google Calendar หรือเปิดหน้านี้ใน Safari เพื่อเพิ่มลง Apple Calendar ครับ');
+        }
+
         const link = document.createElement('a');
         link.href = url;
         link.download = 'booking-usnailsclub.ics';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     document.addEventListener("DOMContentLoaded", () => {

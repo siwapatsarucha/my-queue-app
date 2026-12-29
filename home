@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Nails Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kanit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-sheet {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 241, 243, 0.88) 100%);
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+        }
+    </style>
+</head>
+<body class="bg-slate-200 flex justify-center items-start sm:items-center min-h-[100dvh] m-0 p-0 sm:p-4 font-sans text-slate-900">
+
+<div class="w-full max-w-[440px] min-h-[100dvh] sm:min-h-[760px] sm:h-[min(860px,calc(100dvh-2rem))] bg-[#f5f5f7] relative flex flex-col overflow-hidden border-x sm:border border-black/15 sm:rounded-[32px] shadow-[0_24px_60px_rgba(15,23,42,0.14)]">
+
+    <!-- Top Header -->
+    <header class="h-16 px-4 bg-[#f5f5f7]/95 backdrop-blur-md flex items-center justify-between border-b border-black/5 shrink-0 z-20">
+        <button type="button" onclick="toggleDrawer(true)" class="w-10 h-10 rounded-xl bg-[#ffc6c6] flex items-center justify-center text-slate-900 active:scale-95 transition-transform" aria-label="เปิดเมนู">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+        </button>
+
+        <h1 class="text-[22px] font-medium tracking-tight text-slate-950">US Nails Club</h1>
+
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#dcdcdc] overflow-hidden flex items-center justify-center shrink-0">
+                <img id="liff-avatar" src="" alt="" class="w-full h-full object-cover hidden">
+            </div>
+            <button type="button" onclick="openModal('notif')" class="relative w-9 h-9 flex items-center justify-center text-slate-900 active:scale-95 transition-transform" aria-label="การแจ้งเตือน">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z"></path>
+                </svg>
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 absolute top-1.5 right-1.5 ring-2 ring-[#f5f5f7]"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Scrollable Content -->
+    <main class="flex-1 overflow-y-auto no-scrollbar pb-8">
+
+        <!-- Hero Banner Carousel -->
+        <section class="relative w-full">
+            <div id="hero-track" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
+                <div class="w-full shrink-0 snap-center h-[355px] bg-[#ffc9c9] relative flex flex-col justify-end p-5">
+                    <div class="flex items-center justify-end gap-3">
+                        <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ffaeae] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
+                            จองคิว
+                        </a>
+                        <button type="button" onclick="openPromoDetail('แพ็กเกจทำเล็บเจลประจำเดือน', 'ทาสีเจลมือ/เท้า พร้อมบำรุงหนังและสปาเบื้องต้น ราคาเริ่มต้น 350.-')" class="px-6 py-3 rounded-full bg-[#ffc9c9] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                <div class="w-full shrink-0 snap-center h-[355px] bg-[#ffb9c2] relative flex flex-col justify-end p-5">
+                    <div class="flex items-center justify-end gap-3">
+                        <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ff9aa8] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
+                            จองคิว
+                        </a>
+                        <button type="button" onclick="openPromoDetail('ต่อเล็บ PVC & เพ้นท์ลาย', 'ต่อเล็บทรงสวยติดทนนาน เลือกโทนสีและดีไซน์ได้ตามใจ')" class="px-6 py-3 rounded-full bg-[#ffb9c2] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                <div class="w-full shrink-0 snap-center h-[355px] bg-[#ffd2d6] relative flex flex-col justify-end p-5">
+                    <div class="flex items-center justify-end gap-3">
+                        <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ffb3ba] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
+                            จองคิว
+                        </a>
+                        <button type="button" onclick="openPromoDetail('สมาชิกใหม่รับส่วนลด', 'จองคิวครั้งแรกผ่าน LINE รับคูปองส่วนลดทันที')" class="px-6 py-3 rounded-full bg-[#ffd2d6] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div id="hero-dots" class="flex items-center justify-center gap-2.5 py-3.5">
+                <button type="button" onclick="goHero(0)" class="w-3 h-3 rounded-full bg-[#8e8e93] transition-all"></button>
+                <button type="button" onclick="goHero(1)" class="w-3 h-3 rounded-full bg-[#d8d8dc] transition-all"></button>
+                <button type="button" onclick="goHero(2)" class="w-3 h-3 rounded-full bg-[#d8d8dc] transition-all"></button>
+            </div>
+        </section>
+
+        <!-- Section 1: #โปรโมชั่นและสิทธิพิเศษ -->
+        <section class="mt-1">
+            <div class="px-4 mb-3 flex items-center justify-between">
+                <h2 class="text-[16px] font-normal text-slate-900">#โปรโมชั่นและสิทธิพิเศษ</h2>
+                <button type="button" onclick="openPromoDetail('โปรโมชั่นทั้งหมด', 'ดูโปรโมชั่นและสิทธิพิเศษประจำร้าน US Nails Club สาขา Paradise Park')" class="text-[15px] text-slate-900">ดูทั้งหมด&gt;</button>
+            </div>
+            <div class="flex gap-3.5 overflow-x-auto no-scrollbar px-0">
+                <div class="w-6 shrink-0"></div>
+                <button type="button" onclick="openPromoDetail('โปรโมชั่น #1', 'ทาสีเจลมือ + ถอดสีฟรี เมื่อจองล่วงหน้า')" class="w-[215px] h-[295px] shrink-0 bg-[#f6a9a9] active:scale-[0.98] transition-transform"></button>
+                <button type="button" onclick="openPromoDetail('โปรโมชั่น #2', 'คู่หูทำเล็บ ลด 15% สำหรับลูกค้าที่มา 2 ท่าน')" class="w-[215px] h-[295px] shrink-0 bg-[#ffc6c6] active:scale-[0.98] transition-transform"></button>
+                <button type="button" onclick="openPromoDetail('โปรโมชั่น #3', 'สปามือและเท้า กลิ่นพิเศษประจำเดือน')" class="w-[215px] h-[295px] shrink-0 bg-[#f6a9a9] active:scale-[0.98] transition-transform"></button>
+                <div class="w-3 shrink-0"></div>
+            </div>
+        </section>
+
+        <!-- Section 2: #คูปอง -->
+        <section class="mt-7">
+            <div class="px-4 mb-3 flex items-center justify-between">
+                <h2 class="text-[16px] font-normal text-slate-900">#คูปอง</h2>
+                <button type="button" onclick="openPromoDetail('คูปองทั้งหมด', 'แตะที่คูปองเพื่อคัดลอกโค้ดส่วนลดไปใช้หน้าร้าน')" class="text-[15px] text-slate-900">ดูทั้งหมด&gt;</button>
+            </div>
+            <div class="flex gap-3.5 overflow-x-auto no-scrollbar px-0">
+                <div class="w-6 shrink-0"></div>
+                <button type="button" onclick="copyCoupon('USNAILS50')" class="w-[240px] h-[148px] shrink-0 bg-[#f6a9a9] flex flex-col justify-between p-4 text-left active:scale-[0.98] transition-transform">
+                    <span class="text-xs font-medium text-slate-900/80">COUPON</span>
+                    <div>
+                        <div class="text-lg font-semibold text-slate-950">ลด 50.-</div>
+                        <div class="text-xs text-slate-900/80">โค้ด: USNAILS50</div>
+                    </div>
+                </button>
+                <button type="button" onclick="copyCoupon('FREEGEL')" class="w-[240px] h-[148px] shrink-0 bg-[#ffd4d4] flex flex-col justify-between p-4 text-left active:scale-[0.98] transition-transform">
+                    <span class="text-xs font-medium text-slate-900/80">COUPON</span>
+                    <div>
+                        <div class="text-lg font-semibold text-slate-950">ฟรีถอดสีเจล</div>
+                        <div class="text-xs text-slate-900/80">โค้ด: FREEGEL</div>
+                    </div>
+                </button>
+                <div class="w-3 shrink-0"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: #เกมส์และกิจกรรม -->
+        <section class="mt-7 px-4">
+            <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-[16px] font-normal text-slate-900">#เกมส์และกิจกรรม</h2>
+                <button type="button" onclick="openPromoDetail('เกมส์และกิจกรรม', 'ร่วมกิจกรรมสะสมแต้มและลุ้นรับส่วนลดพิเศษ')" class="text-[15px] text-slate-900">ดูทั้งหมด&gt;</button>
+            </div>
+            <div class="rounded-2xl bg-[#ffe0e3] p-4 flex items-center justify-between gap-3">
+                <div>
+                    <div class="font-medium text-slate-950">หมุนวงล้อรับส่วนลดประจำสัปดาห์</div>
+                    <div class="text-xs text-slate-700 mt-0.5">ร่วมสนุกได้ 1 ครั้งต่อวัน</div>
+                </div>
+                <button type="button" onclick="spinWheel()" class="px-4 py-2 rounded-full bg-[#ffaeae] text-slate-950 text-sm font-medium shrink-0 active:scale-95 transition-transform">
+                    เล่นเลย
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide-out Drawer -->
+    <div id="drawer-backdrop" class="hidden fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]" onclick="toggleDrawer(false)">
+        <aside class="w-[270px] h-full glass-sheet p-5 flex flex-col justify-between shadow-2xl" onclick="event.stopPropagation()">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-black/10">
+                    <span class="font-semibold text-lg">US Nails Club</span>
+                    <button type="button" onclick="toggleDrawer(false)" class="text-slate-600 text-xl leading-none">&times;</button>
+                </div>
+                <nav class="mt-4 flex flex-col gap-2 text-[15px]">
+                    <a href="./home.html" class="px-3 py-2.5 rounded-xl bg-[#ffc6c6]/70 font-medium">หน้าหลัก</a>
+                    <a href="./index.html" class="px-3 py-2.5 rounded-xl hover:bg-white/60">จองคิวทำเล็บ</a>
+                    <button type="button" onclick="toggleDrawer(false); openModal('notif');" class="px-3 py-2.5 rounded-xl hover:bg-white/60 text-left">การแจ้งเตือน</button>
+                    <a href="tel:0957356302" class="px-3 py-2.5 rounded-xl hover:bg-white/60">โทรติดต่อร้าน</a>
+                </nav>
+            </div>
+            <div class="text-xs text-slate-500">Paradise Park · 55/5 ศรีนคริน</div>
+        </aside>
+    </div>
+
+    <!-- Modal รายละเอียด / แจ้งเตือน -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex items-center justify-center p-5" onclick="if(event.target === this) closeModal()">
+        <div class="w-full max-w-[360px] glass-sheet rounded-3xl p-5 shadow-xl">
+            <h3 id="modal-title" class="text-lg font-semibold text-slate-950"></h3>
+            <p id="modal-body" class="text-sm text-slate-700 mt-2 leading-relaxed"></p>
+            <div class="mt-5 flex justify-end gap-2">
+                <a href="./index.html" class="px-4 py-2 rounded-full bg-[#ffaeae] text-slate-950 text-sm font-medium">ไปจองคิว</a>
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full bg-white/80 border border-black/10 text-sm">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm shadow-lg"></div>
+
+</div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+    const LIFF_ID = "2011391523-fqHvpw34";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof liff !== "undefined" && LIFF_ID) {
+            liff.init({ liffId: LIFF_ID }).then(() => {
+                if (liff.isLoggedIn()) {
+                    liff.getProfile().then((profile) => {
+                        if (profile.pictureUrl) {
+                            const img = document.getElementById("liff-avatar");
+                            img.src = profile.pictureUrl;
+                            img.classList.remove("hidden");
+                        }
+                    }).catch(() => {});
+                }
+            }).catch(() => {});
+        }
+    });
+
+    function goHero(index) {
+        const track = document.getElementById("hero-track");
+        track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+        const dots = document.querySelectorAll("#hero-dots button");
+        dots.forEach((d, i) => {
+            d.className = `w-3 h-3 rounded-full transition-all ${i === index ? "bg-[#8e8e93]" : "bg-[#d8d8dc]"}`;
+        });
+    }
+
+    function toggleDrawer(show) {
+        document.getElementById("drawer-backdrop").classList.toggle("hidden", !show);
+    }
+
+    function openModal(type) {
+        if (type === "notif") {
+            openPromoDetail("การแจ้งเตือน", "ยินดีต้อนรับสู่ US Nails Club! กดจองคิวเพื่อเลือกรอบเวลาที่ต้องการได้เลยครับ");
+        }
+    }
+
+    function openPromoDetail(title, body) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").textContent = body;
+        document.getElementById("info-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+        document.getElementById("info-modal").classList.add("hidden");
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    function copyCoupon(code) {
+        navigator.clipboard?.writeText(code).catch(() => {});
+        showToast(`คัดลอกโค้ด ${code} แล้ว`);
+    }
+
+    function spinWheel() {
+        const rewards = ["ส่วนลด 30.-", "ฟรีบำรุงมือ", "ส่วนลด 50.-"];
+        const prize = rewards[Math.floor(Math.random() * rewards.length)];
+        openPromoDetail("ยินดีด้วย!", `คุณได้รับ: ${prize} (แจ้งแอดมินตอนเข้ารับบริการ)`);
+    }
+</script>
+</body>
+</html>

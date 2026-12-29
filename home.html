@@ -56,35 +56,43 @@
     <!-- Scrollable Content -->
     <main class="flex-1 overflow-y-auto no-scrollbar pb-8">
 
-        <!-- Hero Banner Carousel (อัตราส่วน 3:4 เลื่อนอัตโนมัติ) -->
-        <section class="relative w-full">
-            <div id="hero-track" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth">
-                <div class="w-full shrink-0 snap-center aspect-[3/4] bg-[#ffc9c9] relative flex flex-col justify-end p-5">
-                    <div class="flex items-center justify-end gap-3">
+        <!-- Hero Banner Carousel (3:4 + Infinite Loop + Auto-slide) -->
+        <section class="relative w-full" aria-roledescription="carousel" aria-label="แบนเนอร์โปรโมชัน">
+            <div id="hero-track" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar">
+                <div class="hero-slide w-full shrink-0 snap-center aspect-[3/4] bg-[#ffc9c9] relative flex flex-col justify-end p-5 overflow-hidden">
+                    <img src="" alt="แพ็กเกจทำเล็บเจลประจำเดือน" class="hidden absolute inset-0 w-full h-full object-cover" onload="this.classList.remove('hidden')" onerror="this.remove()">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="relative z-10 flex items-center justify-end gap-3">
                         <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ffaeae] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
                             จองคิว
                         </a>
-                        <button type="button" onclick="openPromoDetail('แพ็กเกจทำเล็บเจลประจำเดือน', 'ทาสีเจลมือ/เท้า พร้อมบำรุงหนังและสปาเบื้องต้น ราคาเริ่มต้น 350.-')" class="px-6 py-3 rounded-full bg-[#ffc9c9] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                        <button type="button" onclick="openPromoDetail('แพ็กเกจทำเล็บเจลประจำเดือน', 'ทาสีเจลมือ/เท้า พร้อมบำรุงหนังและสปาเบื้องต้น ราคาเริ่มต้น 350.-')" class="px-6 py-3 rounded-full bg-[#ffc9c9]/95 border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
                             View Details
                         </button>
                     </div>
                 </div>
-                <div class="w-full shrink-0 snap-center aspect-[3/4] bg-[#ffb9c2] relative flex flex-col justify-end p-5">
-                    <div class="flex items-center justify-end gap-3">
+
+                <div class="hero-slide w-full shrink-0 snap-center aspect-[3/4] bg-[#ffb9c2] relative flex flex-col justify-end p-5 overflow-hidden">
+                    <img src="" alt="ต่อเล็บ PVC & เพ้นท์ลาย" class="hidden absolute inset-0 w-full h-full object-cover" onload="this.classList.remove('hidden')" onerror="this.remove()">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="relative z-10 flex items-center justify-end gap-3">
                         <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ff9aa8] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
                             จองคิว
                         </a>
-                        <button type="button" onclick="openPromoDetail('ต่อเล็บ PVC & เพ้นท์ลาย', 'ต่อเล็บทรงสวยติดทนนาน เลือกโทนสีและดีไซน์ได้ตามใจ')" class="px-6 py-3 rounded-full bg-[#ffb9c2] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                        <button type="button" onclick="openPromoDetail('ต่อเล็บ PVC & เพ้นท์ลาย', 'ต่อเล็บทรงสวยติดทนนาน เลือกโทนสีและดีไซน์ได้ตามใจ')" class="px-6 py-3 rounded-full bg-[#ffb9c2]/95 border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
                             View Details
                         </button>
                     </div>
                 </div>
-                <div class="w-full shrink-0 snap-center aspect-[3/4] bg-[#ffd2d6] relative flex flex-col justify-end p-5">
-                    <div class="flex items-center justify-end gap-3">
+
+                <div class="hero-slide w-full shrink-0 snap-center aspect-[3/4] bg-[#ffd2d6] relative flex flex-col justify-end p-5 overflow-hidden">
+                    <img src="" alt="สมาชิกใหม่รับส่วนลด" class="hidden absolute inset-0 w-full h-full object-cover" onload="this.classList.remove('hidden')" onerror="this.remove()">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="relative z-10 flex items-center justify-end gap-3">
                         <a href="./index.html" class="px-7 py-3 rounded-full bg-[#ffb3ba] text-slate-950 text-[16px] font-medium shadow-sm active:scale-95 transition-transform">
                             จองคิว
                         </a>
-                        <button type="button" onclick="openPromoDetail('สมาชิกใหม่รับส่วนลด', 'จองคิวครั้งแรกผ่าน LINE รับคูปองส่วนลดทันที')" class="px-6 py-3 rounded-full bg-[#ffd2d6] border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
+                        <button type="button" onclick="openPromoDetail('สมาชิกใหม่รับส่วนลด', 'จองคิวครั้งแรกผ่าน LINE รับคูปองส่วนลดทันที')" class="px-6 py-3 rounded-full bg-[#ffd2d6]/95 border border-slate-900 text-slate-950 text-[16px] font-medium active:scale-95 transition-transform">
                             View Details
                         </button>
                     </div>
@@ -92,11 +100,7 @@
             </div>
 
             <!-- Dots -->
-            <div id="hero-dots" class="flex items-center justify-center gap-2.5 py-3.5">
-                <button type="button" onclick="goHero(0)" class="w-3 h-3 rounded-full bg-[#8e8e93] transition-all"></button>
-                <button type="button" onclick="goHero(1)" class="w-3 h-3 rounded-full bg-[#d8d8dc] transition-all"></button>
-                <button type="button" onclick="goHero(2)" class="w-3 h-3 rounded-full bg-[#d8d8dc] transition-all"></button>
-            </div>
+            <div id="hero-dots" class="flex items-center justify-center gap-2.5 py-3.5" role="tablist" aria-label="เลือกแบนเนอร์"></div>
         </section>
 
         <!-- Section 1: #โปรโมชั่นและสิทธิพิเศษ -->
@@ -199,31 +203,51 @@
 <script>
     const LIFF_ID = "2011391523-fqHvpw34";
     const HERO_INTERVAL_MS = 4000;
+    const HERO_RESUME_DELAY_MS = 1800;
 
-    let heroIndex = 0;
+    let heroTrack = null;
+    let heroRealCount = 0;
+    let heroLogicalIndex = 0;
+    let heroDomIndex = 1;
     let heroTimer = null;
+    let heroResumeTimer = null;
+    let heroScrollEndTimer = null;
+    let isHeroJumping = false;
+    let prefersReducedMotion = false;
 
-    function updateHeroDots(index) {
+    function updateHeroDots(logicalIndex) {
         const dots = document.querySelectorAll("#hero-dots button");
         dots.forEach((d, i) => {
-            d.className = `w-3 h-3 rounded-full transition-all ${i === index ? "bg-[#8e8e93]" : "bg-[#d8d8dc]"}`;
+            const active = i === logicalIndex;
+            d.className = `w-3 h-3 rounded-full transition-all ${active ? "bg-[#8e8e93] scale-105" : "bg-[#d8d8dc]"}`;
+            d.setAttribute("aria-selected", active ? "true" : "false");
         });
     }
 
-    function goHero(index) {
-        const track = document.getElementById("hero-track");
-        if (!track) return;
-        const total = track.children.length;
-        heroIndex = (index + total) % total;
-        track.scrollTo({ left: heroIndex * track.clientWidth, behavior: "smooth" });
-        updateHeroDots(heroIndex);
+    function scrollHeroToDomIndex(domIndex, behavior = "smooth") {
+        if (!heroTrack || !heroTrack.clientWidth) return;
+        heroDomIndex = domIndex;
+        heroTrack.scrollTo({ left: domIndex * heroTrack.clientWidth, behavior });
     }
 
-    function startHeroAutoSlide() {
-        stopHeroAutoSlide();
-        heroTimer = setInterval(() => {
-            goHero(heroIndex + 1);
-        }, HERO_INTERVAL_MS);
+    function goHero(logicalIndex) {
+        if (!heroTrack || heroRealCount === 0) return;
+        const normalized = ((logicalIndex % heroRealCount) + heroRealCount) % heroRealCount;
+        heroLogicalIndex = normalized;
+        updateHeroDots(heroLogicalIndex);
+        scrollHeroToDomIndex(normalized + 1, prefersReducedMotion ? "auto" : "smooth");
+    }
+
+    function advanceHeroNext() {
+        if (!heroTrack || heroRealCount === 0) return;
+        if (heroLogicalIndex === heroRealCount - 1) {
+            // เลื่อนไป clone ของสไลด์แรกทางขวา แล้วค่อยรีเซ็ตแบบ instant หลังจบ
+            heroLogicalIndex = 0;
+            updateHeroDots(heroLogicalIndex);
+            scrollHeroToDomIndex(heroRealCount + 1, prefersReducedMotion ? "auto" : "smooth");
+        } else {
+            goHero(heroLogicalIndex + 1);
+        }
     }
 
     function stopHeroAutoSlide() {
@@ -231,6 +255,111 @@
             clearInterval(heroTimer);
             heroTimer = null;
         }
+    }
+
+    function startHeroAutoSlide() {
+        stopHeroAutoSlide();
+        if (prefersReducedMotion || document.hidden || heroRealCount <= 1) return;
+        heroTimer = setInterval(advanceHeroNext, HERO_INTERVAL_MS);
+    }
+
+    function pauseAndScheduleResume() {
+        stopHeroAutoSlide();
+        if (heroResumeTimer) clearTimeout(heroResumeTimer);
+        heroResumeTimer = setTimeout(startHeroAutoSlide, HERO_RESUME_DELAY_MS);
+    }
+
+    function initHeroCarousel() {
+        heroTrack = document.getElementById("hero-track");
+        const dotsWrap = document.getElementById("hero-dots");
+        if (!heroTrack || !dotsWrap) return;
+
+        const originals = Array.from(heroTrack.querySelectorAll(".hero-slide"));
+        heroRealCount = originals.length;
+        if (heroRealCount <= 1) return;
+
+        prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
+
+        // สร้าง clone หัว-ท้ายเพื่อวนลูปแบบไม่ย้อนยาว
+        const firstClone = originals[0].cloneNode(true);
+        const lastClone = originals[heroRealCount - 1].cloneNode(true);
+        firstClone.setAttribute("aria-hidden", "true");
+        lastClone.setAttribute("aria-hidden", "true");
+        firstClone.querySelectorAll("a, button").forEach(el => el.setAttribute("tabindex", "-1"));
+        lastClone.querySelectorAll("a, button").forEach(el => el.setAttribute("tabindex", "-1"));
+
+        heroTrack.insertBefore(lastClone, originals[0]);
+        heroTrack.appendChild(firstClone);
+
+        // สร้างปุ่ม dots ตามจำนวนสไลด์จริง
+        dotsWrap.innerHTML = "";
+        for (let i = 0; i < heroRealCount; i++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.setAttribute("role", "tab");
+            btn.setAttribute("aria-label", `สไลด์ที่ ${i + 1}`);
+            btn.onclick = () => {
+                goHero(i);
+                pauseAndScheduleResume();
+            };
+            dotsWrap.appendChild(btn);
+        }
+
+        const positionAtInitialSlide = () => {
+            if (!heroTrack.clientWidth) return;
+            isHeroJumping = true;
+            heroTrack.scrollTo({ left: heroTrack.clientWidth, behavior: "auto" });
+            heroDomIndex = 1;
+            heroLogicalIndex = 0;
+            updateHeroDots(0);
+            requestAnimationFrame(() => { isHeroJumping = false; });
+        };
+
+        positionAtInitialSlide();
+        window.addEventListener("resize", positionAtInitialSlide, { passive: true });
+
+        heroTrack.addEventListener("scroll", () => {
+            if (isHeroJumping || !heroTrack.clientWidth) return;
+
+            const rawIndex = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+            heroDomIndex = rawIndex;
+
+            if (rawIndex === 0) {
+                heroLogicalIndex = heroRealCount - 1;
+            } else if (rawIndex === heroRealCount + 1) {
+                heroLogicalIndex = 0;
+            } else {
+                heroLogicalIndex = Math.max(0, Math.min(heroRealCount - 1, rawIndex - 1));
+            }
+            updateHeroDots(heroLogicalIndex);
+
+            clearTimeout(heroScrollEndTimer);
+            heroScrollEndTimer = setTimeout(() => {
+                if (heroDomIndex === 0) {
+                    isHeroJumping = true;
+                    heroTrack.scrollTo({ left: heroRealCount * heroTrack.clientWidth, behavior: "auto" });
+                    heroDomIndex = heroRealCount;
+                    requestAnimationFrame(() => { isHeroJumping = false; });
+                } else if (heroDomIndex === heroRealCount + 1) {
+                    isHeroJumping = true;
+                    heroTrack.scrollTo({ left: heroTrack.clientWidth, behavior: "auto" });
+                    heroDomIndex = 1;
+                    requestAnimationFrame(() => { isHeroJumping = false; });
+                }
+            }, 90);
+        }, { passive: true });
+
+        heroTrack.addEventListener("touchstart", stopHeroAutoSlide, { passive: true });
+        heroTrack.addEventListener("touchend", pauseAndScheduleResume, { passive: true });
+        heroTrack.addEventListener("mouseenter", stopHeroAutoSlide);
+        heroTrack.addEventListener("mouseleave", startHeroAutoSlide);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stopHeroAutoSlide();
+            else pauseAndScheduleResume();
+        });
+
+        startHeroAutoSlide();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -248,24 +377,7 @@
             }).catch(() => {});
         }
 
-        const track = document.getElementById("hero-track");
-        if (track) {
-            track.addEventListener("scroll", () => {
-                if (!track.clientWidth) return;
-                const current = Math.round(track.scrollLeft / track.clientWidth);
-                if (current !== heroIndex) {
-                    heroIndex = current;
-                    updateHeroDots(heroIndex);
-                }
-            }, { passive: true });
-
-            track.addEventListener("touchstart", stopHeroAutoSlide, { passive: true });
-            track.addEventListener("touchend", startHeroAutoSlide, { passive: true });
-            track.addEventListener("mouseenter", stopHeroAutoSlide);
-            track.addEventListener("mouseleave", startHeroAutoSlide);
-
-            startHeroAutoSlide();
-        }
+        initHeroCarousel();
     });
 
     function toggleDrawer(show) {
